@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Theme Variable Mappings */
+  --color-brand: var(--brand);
+  --color-bg-main: var(--bg-main);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-hover: var(--bg-hover);
+  --color-border-main: var(--border-main);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --animate-scan: scan 2s ease-in-out infinite;
+
+  @keyframes scan {
+    0%, 100% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(100px); opacity: 1; }
+    90% { opacity: 1; }
+  }
+}
+
+:root {
+  /* Default: High Density Dark Theme */
+  --brand: #F3BA2F;
+  --bg-main: #0B0E11;
+  --bg-surface: #181A20;
+  --bg-hover: #1E2329;
+  --border-main: #2B2F36;
+  --text-primary: #EAECEF;
+  --text-secondary: #848E9C;
+  --success: #00C087;
+  --danger: #FF3B30;
+}
+
+.light-mode {
+  /* Solarized Light Theme */
+  --brand: #F3BA2F; 
+  --bg-main: #FDFDFD;
+  --bg-surface: #F5F5F5;
+  --bg-hover: #EAECEF;
+  --border-main: #DCDFE4;
+  --text-primary: #1E2329;
+  --text-secondary: #474D57;
+  --success: #03A66D;
+  --danger: #CF304A;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-primary antialiased transition-colors duration-200;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.2); }
+}
